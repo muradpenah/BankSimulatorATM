@@ -190,6 +190,9 @@ public class BankSystem {
         if (senderAccount.isBlocked()) {
             throw new InvalidCredentialsException("Xəta: Kart bloklanıb! Bu əməliyyatı icra edə bilməyəcəksiniz.");
         }
+        if (bankAccounts.get(receiverCardNumber).isBlocked()) {
+            throw new InvalidCredentialsException("Xəta:  Alıcı kart bloklanıb! Bu əməliyyatı icra edə bilməyəcəksiniz.");
+        }
         BankAccount receiverAccount = bankAccounts.get(receiverCardNumber);
         if (receiverAccount == null) {
             throw new InvalidCredentialsException("Xəta: Alanın kartı tapılmadı.");
